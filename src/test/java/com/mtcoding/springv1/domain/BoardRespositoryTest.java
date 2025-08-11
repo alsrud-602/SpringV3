@@ -49,7 +49,7 @@ public class BoardRespositoryTest {
         String content = "내용6";
 
         //when
-        boardRespository.save(title,content);
+        boardRespository.save(title,content,1);
 
         //eye
         Board findBoard = boardRespository.findById(6);  //findById가 안만들어져있다면 사이즈 홀
@@ -70,22 +70,12 @@ public class BoardRespositoryTest {
         }
     }
 
-    @Test
-    public void findAllV2(){
-        List<Board> boardList = boardRespository.findAllV2();
-        for(Board board : boardList){
-            System.out.println(board.getId());
-            System.out.println(board.getTitle());
-            System.out.println(board.getContent());
-            System.out.println("---------------------");
-        }
-    }
 
     @Test
     public void findById_test(){
 
         // given
-        int id = 5;
+        int id = 1;
 
         // when
         Board board = boardRespository.findById(id);
@@ -97,26 +87,36 @@ public class BoardRespositoryTest {
             System.out.println(board.getId());
             System.out.println(board.getTitle());
             System.out.println(board.getContent());
+            System.out.println(board.getUser().getId());
+            System.out.println(board.getUser().getUsername());
+            System.out.println(board.getUser().getPassword());
+            System.out.println(board.getUser().getEmail());
         }
 
     }
 
+
     @Test
     public void findByIdV2_test(){
 
-        //given
+        // given
         int id = 1;
 
-        //when
-        Board board = boardRespository.findByIdV2(id);
+        // when
+        Board board = boardRespository.findById(id);
 
-        //eye
+        // eye(눈으로 검증하기)
         if(board == null){
             System.out.println("조회가 안됐어!! 그 번호 없나봐");
         }else{
             System.out.println(board.getId());
             System.out.println(board.getTitle());
             System.out.println(board.getContent());
+            System.out.println(board.getUser().getId());
+            System.out.println(board.getUser().getUsername());
+            System.out.println(board.getUser().getPassword());
+            System.out.println(board.getUser().getEmail());
         }
+
     }
 }

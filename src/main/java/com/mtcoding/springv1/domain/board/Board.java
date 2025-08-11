@@ -1,12 +1,12 @@
 package com.mtcoding.springv1.domain.board;
 
-
+import com.mtcoding.springv1.domain.user.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Getter
-@NoArgsConstructor  // 빈생성자
+@NoArgsConstructor
 @Table(name = "board_tb")
 @Entity
 public class Board {
@@ -15,11 +15,19 @@ public class Board {
     private Integer id;
     private String title;
     private String content;
-    
-    private Integer userId; //FK
 
-    public Board(Integer id, String title, String content) {
+    @ManyToOne (fetch = FetchType.LAZY)
+    private User user; //FK
+
+    public Board(Integer id, String title, String content, User user) {
         this.id = id;
+        this.title = title;
+        this.content = content;
+        this.user = user;
+    }
+
+    // 의미 있는 이름으로 setter를 만들기
+    public void update(String title, String content){
         this.title = title;
         this.content = content;
     }
