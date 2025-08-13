@@ -33,13 +33,8 @@ public class BoardService {
     }
 
     public BoardDetailResponseDTO 게시글상세(int id){
-        Board board = boardJpaRepository.findByIdJoinUser(id);
-        BoardDetailResponseDTO respDTO = new BoardDetailResponseDTO();
-        respDTO.setId(board.getId());
-        respDTO.setTitle(board.getTitle());
-        respDTO.setContent(board.getContent());
-        respDTO.setUserId(board.getUser().getId());
-        respDTO.setUsername(board.getUser().getUsername()); //lazy loading 발동 (x) 이유는 조인 했으니까!!
+        Board board = boardJpaRepository.findByIdJoinUserAndReplies(id);
+        BoardDetailResponseDTO respDTO = new BoardDetailResponseDTO(board);
 
         return respDTO;
     }

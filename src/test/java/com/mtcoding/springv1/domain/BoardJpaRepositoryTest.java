@@ -1,5 +1,8 @@
 package com.mtcoding.springv1.domain;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mtcoding.springv1.controller.dto.BoardDetailResponseDTO;
 import com.mtcoding.springv1.domain.board.Board;
 import com.mtcoding.springv1.domain.board.BoardJpaRepository;
 import com.mtcoding.springv1.domain.user.User;
@@ -81,6 +84,20 @@ public class BoardJpaRepositoryTest {
         List<Board> boardList = boardJpaRepository.findAllV2();
     }
 
+
+    @Test
+    public void findByIdJoinUserAndReplies_test() throws JsonProcessingException {
+        int id = 5;
+
+        Board board = boardJpaRepository.findByIdJoinUserAndReplies(id);
+
+        BoardDetailResponseDTO dto = new BoardDetailResponseDTO(board);
+        //System.out.println(dto);
+
+        ObjectMapper mapper = new ObjectMapper();
+        String dtoJson = mapper.writeValueAsString(dto);
+        System.out.println(dtoJson);
+    }
 
 
 }

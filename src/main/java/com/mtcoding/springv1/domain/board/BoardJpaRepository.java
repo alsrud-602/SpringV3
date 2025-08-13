@@ -32,6 +32,11 @@ public class BoardJpaRepository {
         query.setParameter("id",id);
         return (Board) query.getSingleResult();
     }
+    public Board findByIdJoinUserAndReplies(int id) {
+        Query query = em.createQuery("select b from Board b join fetch b.user left join fetch b.replies rt left join fetch rt.user where b.id= :id", Board.class);  // 오브젝트 릴레이션 매핑
+        query.setParameter("id",id);
+        return (Board) query.getSingleResult();
+    }
 
     public Board save(Board board){ // 객체를 서비스에서 받는다 : 비영속객체
         // 1. insert
